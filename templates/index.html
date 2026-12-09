@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome :)</h2>
+
+<p>
+This is still in developement..
+</p>
+
+
+<h2>Latest writing</h2>
+
+{% set blog = get_section(path="blog/_index.md") %}
+
+<ul class="article-list">
+{% for page in blog.pages %}
+    <li>
+        <a href="{{ page.permalink }}">{{ page.title }}</a>
+        <span>{{ page.date }}</span>
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock content %}
