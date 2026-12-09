@@ -15,6 +15,35 @@
           type="application/atom+xml"
           title="{{ config.title }}"
           href="{{ get_url(path='atom.xml') }}">
+
+
+    
+    <!-- KaTeX stylesheet -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+
+    <!-- KaTeX core -->
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+
+    <!-- Automatic math rendering -->
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false},
+                {left: "\\(", right: "\\)", display: false},
+                {left: "\\[", right: "\\]", display: true}
+            ],
+            throwOnError: false
+        });
+    });
+    </script>
+
 </head>
 
 <body>
