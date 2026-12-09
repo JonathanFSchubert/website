@@ -1,0 +1,14 @@
+
+base_url = "https://jonathanfschubert.com"
+title = "coffee i guess"
+description = "whatever interest my (mostly specialty coffee)"
+
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+
+[markdown]
+highlight_code = true
+
+[extra]
+author = "Jonthan"
