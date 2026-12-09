@@ -5,38 +5,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{% block title %}Coffee Notes{% endblock %}</title>
+    <title>{% block title %}{{ config.title }}{% endblock %}</title>
+    <meta name="description" content="{{ config.description }}">
 
-    <link rel="stylesheet"
-          href="{{ get_url(path='style.css') }}">
+    <meta name="author" content="{{ config.extra.author }}">
+    <meta name="theme-color" content="#f7f5ef">
+
+    <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
 
     <link rel="alternate"
           type="application/atom+xml"
-          title="Coffee Notes"
+          title="{{ config.title }} — Atom Feed"
           href="{{ get_url(path='atom.xml') }}">
 </head>
 
 <body>
-<header>
-    <h1><a href="{{ get_url(path='') }}">Coffee Notes</a></h1>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <p>whatever whatever</p>
+    <div class="site-container">
+        <header class="site-header">
+            <div class="site-brand">
+                <h1>
+                    <a href="{{ get_url(path='') }}">{{ config.title }}</a>
+                </h1>
+                <p class="site-description">{{ config.description }}</p>
+            </div>
 
-    <nav>
-        <a href="{{ get_url(path='') }}">Home</a>
-        <a href="{{ get_url(path='blog/') }}">Articles</a>
-        <a href="{{ get_url(path='about/') }}">About</a>
-    </nav>
-</header>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="{{ get_url(path='') }}">Home</a>
+                <a href="{{ get_url(path='blog/') }}">Articles</a>
+                <a href="{{ get_url(path='about/') }}">About</a>
+            </nav>
+        </header>
 
-<main>
-    {% block content %}{% endblock %}
-</main>
+        <main id="main">
+            {% block content %}{% endblock %}
+        </main>
 
-<footer>
-    <p>whatever</p>
-    <a href="{{ get_url(path='atom.xml') }}">RSS / Atom feed</a>
-</footer>
-
+        <footer class="site-footer">
+            <p>
+                Written by {{ config.extra.author }}.
+                Made with Zola.
+            </p>
+            <a href="{{ get_url(path='atom.xml') }}">Atom feed</a>
+        </footer>
+    </div>
 </body>
 </html>
