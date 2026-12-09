@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — Coffee Notes{% endblock %}
+
+{% block content %}
+
+<article>
+    <h2>{{ page.title }}</h2>
+
+    <p class="date">{{ page.date }}</p>
+
+    {{ page.content | safe }}
+</article>
+
+{% endblock content %}
