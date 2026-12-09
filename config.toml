@@ -1,4 +1,4 @@
-base_url = "https://jonathanfschubert.com"
+base_url = "https://jonathanfschubert.de"
 title = "coffee i guess"
 description = "whatever interest my (mostly specialty coffee)"
 
@@ -10,4 +10,4 @@ generate_feeds = true
 theme = "github-dark"
 
 [extra]
-author = "Jonthan"
+author = "Jonathan"
