@@ -1,56 +1,38 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>{% block title %}{{ config.title }}{% endblock %}</title>
-    <meta name="description" content="{{ config.description }}">
-
-    <meta name="author" content="{{ config.extra.author }}">
-    <meta name="theme-color" content="#f7f5ef">
-
-    <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
-
-    <link rel="alternate"
-          type="application/atom+xml"
-          title="{{ config.title }} — Atom Feed"
-          href="{{ get_url(path='atom.xml') }}">
-
     
-    <!-- KaTeX stylesheet -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-    
-    <!-- KaTeX core -->
-    <script defer
-            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
-            integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE"
-            crossorigin="anonymous"></script>
-    
-    <!-- Automatic math rendering -->
-    <script defer
-            src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
-            integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz"
-            crossorigin="anonymous"></script>
-    
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        renderMathInElement(document.body, {
-            delimiters: [
-                {left: "$$", right: "$$", display: true},
-                {left: "$", right: "$", display: false},
-                {left: "\\(", right: "\\)", display: false},
-                {left: "\\[", right: "\\]", display: true}
-            ],
-            throwOnError: false
-        });
-    });
-    </script>
+<header class="site-header">
 
+    <div class="header-top">
+        <div>
+            <h1>
+                <a href="{{ get_url(path='') }}">coffee i guess</a>
+            </h1>
+            <p>Whatever interests me (mostly specialty coffee).</p>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/jonathanfschubert/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">Instagram</a>
+
+            <a href="https://github.com/jonathanfschubert"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="GitHub">GitHub</a>
+        </div>
+    </div>
+
+    <nav>
+        <a href="{{ get_url(path='') }}">Home</a>
+        <a href="{{ get_url(path='blog/') }}">Articles</a>
+        <a href="{{ get_url(path='about/') }}">About</a>
+    </nav>
     
-</head>
+</header>
+
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
